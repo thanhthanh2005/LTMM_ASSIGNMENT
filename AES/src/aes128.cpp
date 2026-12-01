@@ -1,6 +1,6 @@
-#include <cstdint>
-#include <iostream>
+#include "aes128.h"
 #include "gf28.h"
+#include <iostream>
 
 void input_to_matrix
 (uint8_t matrix[4][4], uint8_t input[16]) { // chuyen input 16 byte sang ma tran 4x4
@@ -153,4 +153,25 @@ void key_expansion(uint8_t key[16], uint8_t subkeys[11][4][4]) {  // Sinh khóa 
             }
         }
     }
+}
+
+void encrypt(uint8_t plaintext[16], uint8_t key[16], uint8_t ciphertext[16]) {
+    uint8_t state[4][4];
+    uint8_t roundkeys[11][4][4];
+
+    input_to_matrix(state, plaintext);
+    key_expansion(key, roundkeys);
+    addRoundkey(state, roundkeys[0]);
+
+    for (int round = 1; round <= 10; round++) {
+        subBytes(state);
+        ShiftRows(state);
+
+        // Vòng cuối không có MixColumns
+        if (round != 10) {
+            MixColumns(state);
+        }
+        addRoundkey(state, roundkeys[round]);
+    }
+    matrix_to_output(ciphertext, state);
 }

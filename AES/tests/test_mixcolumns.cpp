@@ -1,0 +1,34 @@
+#include "aes128.h"
+#include <cassert>
+
+int main() {
+
+    // ví dụ trên lớp
+    uint8_t state[4][4] = {
+        {0x63, 0x63, 0x63, 0x63},
+        {0x63, 0x63, 0x63, 0x63},
+        {0x63, 0x82, 0x63, 0x63},
+        {0x82, 0x63, 0x63, 0x63},
+    };
+
+    uint8_t expected_state[4][4] = {
+        {0x82, 0x82, 0x63, 0x63},
+        {0x82, 0x5b, 0x63, 0x63},
+        {0x5b, 0xba, 0x63, 0x63},
+        {0xba, 0x82, 0x63, 0x63},
+    };
+
+    std::cout << "Ma tran truoc khi MixColumns:" << std::endl;
+    print_matrix(state);
+
+    std::cout << "Ma tran sau khi MixColumns:" << std::endl;
+    MixColumns(state);
+    
+    for (int r = 0; r < 4; r++) {
+        for (int c = 0; c < 4; c++) {
+            assert(state[r][c] == expected_state[r][c]);
+        }
+    }
+    print_matrix(state);
+    return 0;
+}
