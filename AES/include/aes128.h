@@ -1,6 +1,4 @@
-#pragma once
-#include <cstdint>
-#include <iostream>
+typedef unsigned char uint8_t;
 
 void input_to_matrix (uint8_t matrix[4][4], uint8_t input[16]);
 
