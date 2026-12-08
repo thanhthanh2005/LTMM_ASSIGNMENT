@@ -1,3 +1,5 @@
+CC       := gcc
+CFLAGS   := -std=c11 -Wall -Wextra -Iinclude
 CXX      := g++
 CXXFLAGS := -std=c++17 -Wall -Wextra -Iinclude
 
@@ -7,7 +9,7 @@ TEST_DIR  := tests
 EX_DIR    := examples
 
 # Các file object dùng chung từ src/
-OBJS := $(BUILD_DIR)/gf28.o $(BUILD_DIR)/aes128.o
+OBJS := $(BUILD_DIR)/gf28.o $(BUILD_DIR)/my_string.o $(BUILD_DIR)/aes128.o
 
 # Các file thực thi
 MAIN_BIN := $(BUILD_DIR)/main
@@ -23,6 +25,9 @@ $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 # Biên dịch các file nguồn trong src/ thành .o (chỉ build lại khi file đó thay đổi)
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
@@ -30,9 +35,9 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
 $(MAIN_BIN): $(EX_DIR)/main.cpp $(OBJS) | $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Link từng file test (test_inverse chỉ cần gf28.o, 2 test còn lại cần cả OBJS)
-$(BUILD_DIR)/test_inverse: $(TEST_DIR)/test_inverse.cpp $(BUILD_DIR)/gf28.o | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+# Link từng file test (test_inverse chỉ cần gf28.o + my_string.o)
+$(BUILD_DIR)/test_inverse: $(TEST_DIR)/test_inverse.c $(BUILD_DIR)/gf28.o $(BUILD_DIR)/my_string.o | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
 $(BUILD_DIR)/test_sbox: $(TEST_DIR)/test_sbox.cpp $(OBJS) | $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@

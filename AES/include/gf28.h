@@ -1,3 +1,5 @@
+#ifndef GF28_H
+#define GF28_H
 typedef unsigned char uint8_t;
 
 unsigned int string_to_bit(char *bit_string);
@@ -12,3 +14,4 @@ uint8_t inverse(uint8_t x);
 
 uint8_t multiple(uint8_t a, uint8_t b);
 
+#endif

@@ -12,9 +12,9 @@ unsigned int string_to_bit(char *bit_string) {
     return value_bit;
 }
 
-char *NumToBinary(uint8_t num, char result[num_bits + 1], int num_bits) {
+char *NumToBinary(uint8_t num, char result[9], int num_bits) {
     // null ở cuối nên out[9]
-    result[num_bits + 1] = '\0';
+    result[num_bits] = '\0';
     int idx = 0;
     for (int i = num_bits - 1; i >= 0; i--) {
         result[idx++] = ((num >> i) & 1) ? '1' : '0';
@@ -35,7 +35,7 @@ unsigned int multiple_mod_single(char *coeff) {       // x.g(x) mod m(x)
 
 unsigned int multiple_mod_result(char *coeff_fx, char *coeff_gx) {   // cong cac phan tu sau khi mod
     unsigned int final_result = 0;
-    char coeff_gx_temp[num_bits + 1];
+    char coeff_gx_temp[9];
     for (int i = my_strlen(coeff_fx) - 1; i >= 0; i--) {
         if (coeff_fx[i] == '1') {                        // co 1 thi cong
             final_result ^= string_to_bit(coeff_gx);

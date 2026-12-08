@@ -1,3 +1,6 @@
+#ifndef AES128_H
+#define AES128_H
+
 typedef unsigned char uint8_t;
 
 void input_to_matrix (uint8_t matrix[4][4], uint8_t input[16]);
@@ -19,3 +22,5 @@ void MixColumns(uint8_t state[4][4]);
 void key_expansion(uint8_t key[16], uint8_t subkeys[11][4][4]);
 
 void encrypt(uint8_t plaintext[16], uint8_t key[16], uint8_t ciphertext[16]);
+
+#endif
