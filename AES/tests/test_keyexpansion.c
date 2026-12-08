@@ -1,6 +1,5 @@
 #include "aes128.h"
-#include <cassert>
-#include <iostream>
+#include <stdio.h>
 
 int main() {
     uint8_t key[16] = {
@@ -30,10 +29,14 @@ int main() {
         uint8_t temp_matrix[16];
         matrix_to_output(temp_matrix, subkeys[round]);
         for (int i = 0; i < 16; i++) {
-            assert(temp_matrix[i] == expected_roundkeys[round][i]);
+            if (temp_matrix[i] != expected_roundkeys[round][i]) {
+                printf("test key expansion thất bại tại round %d, byte %d: expected 0x%02x, got 0x%02x\n",
+                       round, i, expected_roundkeys[round][i], temp_matrix[i]);
+                return 1;
+            }
         }
     }
 
-    std::cout << "test key expansion thành công" << std::endl;
+    printf("test key expansion thành công\n");
     return 0;
 }

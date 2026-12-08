@@ -1,21 +1,21 @@
 #include "aes128.h"
-#include <iostream>
+#include <stdio.h>
 
 int main() {
     uint8_t input[16], key[16], output[16];
     uint8_t state[4][4], roundkeys[11][4][4];
-    int x;
+    unsigned int x;
 
-    std::cout << "Nhap Plaintext (16 byte hex, cach nhau boi dau cach): ";
+    printf("Nhap Plaintext (16 byte hex, cach nhau boi dau cach): ");
     for (int i = 0; i < 16; i++) {
-        std::cin >> std::hex >> x;
-        input[i] = static_cast<uint8_t>(x);
+        scanf("%02x", &x);     // nhap hex tu ban phim, luu vao bien x, viet lien khong co 0x truoc so hex
+        input[i] = (uint8_t)(x);
     }
 
-    std::cout << "Nhap Key (16 byte hex, cach nhau boi dau cach): ";
+    printf("Nhap Key (16 byte hex, cach nhau boi dau cach): ");
     for (int i = 0; i < 16; i++) {
-        std::cin >> std::hex >> x;
-        key[i] = static_cast<uint8_t>(x);
+        scanf("%02x", &x);
+        key[i] = (uint8_t)(x);
     }
 
     input_to_matrix(state, input);
@@ -32,11 +32,11 @@ int main() {
 
     matrix_to_output(output, state);
 
-    std::cout << "Ciphertext: ";
+    printf("Ciphertext: ");
     for (int i = 0; i < 16; i++) {
-        std::cout << std::hex << (int)output[i] << " ";
+        printf("0x%02x ", output[i]);
     }
-    std::cout << std::endl;
+    printf("\n");
 
     return 0;
 }

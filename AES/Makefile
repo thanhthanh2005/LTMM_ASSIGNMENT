@@ -1,7 +1,5 @@
 CC       := gcc
 CFLAGS   := -std=c11 -Wall -Wextra -Iinclude
-CXX      := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -Iinclude
 
 BUILD_DIR := build
 SRC_DIR   := src
@@ -28,31 +26,28 @@ $(BUILD_DIR):
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
 # Link chương trình chính
-$(MAIN_BIN): $(EX_DIR)/main.cpp $(OBJS) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(MAIN_BIN): $(EX_DIR)/main.c $(OBJS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
 # Link từng file test (test_inverse chỉ cần gf28.o + my_string.o)
 $(BUILD_DIR)/test_inverse: $(TEST_DIR)/test_inverse.c $(BUILD_DIR)/gf28.o $(BUILD_DIR)/my_string.o | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $^ -o $@
 
-$(BUILD_DIR)/test_sbox: $(TEST_DIR)/test_sbox.cpp $(OBJS) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(BUILD_DIR)/test_sbox: $(TEST_DIR)/test_sbox.c $(OBJS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
-$(BUILD_DIR)/test_aes128: $(TEST_DIR)/test_aes128.cpp $(OBJS) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(BUILD_DIR)/test_aes128: $(TEST_DIR)/test_aes128.c $(OBJS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
-$(BUILD_DIR)/test_shiftrows: $(TEST_DIR)/test_shiftrows.cpp $(OBJS) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(BUILD_DIR)/test_shiftrows: $(TEST_DIR)/test_shiftrows.c $(OBJS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
-$(BUILD_DIR)/test_mixcolumns: $(TEST_DIR)/test_mixcolumns.cpp $(OBJS) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(BUILD_DIR)/test_mixcolumns: $(TEST_DIR)/test_mixcolumns.c $(OBJS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
-$(BUILD_DIR)/test_keyexpansion: $(TEST_DIR)/test_keyexpansion.cpp $(OBJS) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(BUILD_DIR)/test_keyexpansion: $(TEST_DIR)/test_keyexpansion.c $(OBJS) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
 # --- Các lệnh chạy nhanh ---
 run: $(MAIN_BIN)

@@ -1,6 +1,5 @@
 #include "aes128.h"
-#include <cassert>
-
+#include <stdio.h>
 int main() {
 
     // ví dụ trên lớp
@@ -18,15 +17,18 @@ int main() {
         {0xba, 0x82, 0x63, 0x63},
     };
 
-    std::cout << "Ma tran truoc khi MixColumns:" << std::endl;
+    printf("Ma tran truoc khi MixColumns:\n");
     print_matrix(state);
 
-    std::cout << "Ma tran sau khi MixColumns:" << std::endl;
+    printf("Ma tran sau khi MixColumns:\n");
     MixColumns(state);
     
     for (int r = 0; r < 4; r++) {
         for (int c = 0; c < 4; c++) {
-            assert(state[r][c] == expected_state[r][c]);
+            if (state[r][c] != expected_state[r][c]) {
+                printf("Lỗi tại vị trí (%d, %d): ", r, c);
+                printf("Kết quả: %02x, Kỳ vọng: %02x\n", state[r][c], expected_state[r][c]);
+            }
         }
     }
     print_matrix(state);

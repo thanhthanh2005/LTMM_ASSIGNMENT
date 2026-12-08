@@ -1,10 +1,10 @@
 #include "aes128.h"
 int main() {
     // test các ví dụ trên lớp
-    std::cout << std::hex << (int)sbox(0x11) << std::endl; // 82
-    std::cout << std::hex << (int)sbox(0x53) << std::endl; // ed
-    std::cout << std::hex << (int)sbox(0x00) << std::endl; // 63
-    
+    printf("%d\n", sbox(0x11)); // 82
+    printf("%x\n", sbox(0x53)); // ed
+    printf("%x\n", sbox(0x00)); // 63
+
     static const uint8_t EXPECTED_SBOX[256] = {
     0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
     0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0,
@@ -26,15 +26,13 @@ int main() {
 
     // test full sbox 
     for (int i = 0; i < 256; i++) {
-        uint8_t result = sbox(static_cast<uint8_t>(i));
+        uint8_t result = sbox((uint8_t)(i));
         if (result != EXPECTED_SBOX[i]) {
-            std::cout << "Lỗi tại sbox(" << std::hex << i << "): "
-                      << "Kết quả: " << std::hex << (int)result
-                      << ", Kỳ vọng: " << std::hex << (int)EXPECTED_SBOX[i]
-                      << std::endl;
+            printf("Lỗi tại sbox(%02x): ", i);
+            printf("Kết quả: %02x, Kỳ vọng: %02x\n", result, EXPECTED_SBOX[i]);
         }
     }
 
-    std::cout << "Kiểm tra sbox hoàn tất." << std::endl;
+    printf("Kiểm tra sbox hoàn tất.\n");
     return 0;
 }

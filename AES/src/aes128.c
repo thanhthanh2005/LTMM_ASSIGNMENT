@@ -1,6 +1,6 @@
 #include "aes128.h"
 #include "gf28.h"
-#include <iostream>
+#include <stdio.h>
 
 void input_to_matrix
 (uint8_t matrix[4][4], uint8_t input[16]) { // chuyen input 16 byte sang ma tran 4x4
@@ -24,9 +24,9 @@ void print_matrix
 (uint8_t matrix[4][4]) { // in ma tran 4x4 theo hexa16
     for (int rows = 0; rows < 4; rows++) {
         for (int cols = 0; cols < 4; cols++) {
-            std::cout << std::hex << (int)matrix[rows][cols] << " ";
+            printf("0x%02x ", matrix[rows][cols]);
         }
-        std::cout << std::endl;
+        printf("\n");
     }
 }
 
@@ -68,7 +68,7 @@ uint8_t sbox(uint8_t a) {
     for (int i = 0; i < 8; i++) {
         result = result | (y[i] << i);
     }
-    return static_cast<uint8_t>(result);
+    return (uint8_t)(result);
 }
 
 void subBytes(uint8_t input[4][4]) {
