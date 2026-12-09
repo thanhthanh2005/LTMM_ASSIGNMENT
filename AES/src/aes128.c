@@ -133,6 +133,20 @@ void ShiftRows(uint8_t state[4][4])
     }
 }
 
+void inv_ShiftRows(uint8_t state[4][4]) {
+    uint8_t temp[4][4];
+    for (int rows = 0; rows < 4; rows++) {
+        for (int cols = 0; cols < 4; cols++) {
+            temp[rows][cols] = state[rows][(cols - rows + 4) % 4]; // shift right theo hang
+        }
+    }
+    for (int rows = 0; rows < 4; rows++) {
+        for (int cols = 0; cols < 4; cols++) {
+            state[rows][cols] = temp[rows][cols];
+        }
+    }
+}
+
 void MixColumns(uint8_t state[4][4]) {
     uint8_t temp[4][4];
     for (int cols = 0; cols < 4; cols++) {
@@ -152,6 +166,33 @@ void MixColumns(uint8_t state[4][4]) {
             ^ state[1][cols]
             ^ state[2][cols]
             ^ multiple(0x02, state[3][cols]);
+    }
+    for (int cols = 0; cols < 4; cols++) {
+        for (int rows = 0; rows < 4; rows++) {
+            state[rows][cols] = temp[rows][cols];
+        }
+    }
+}
+
+void inv_MixColumns(uint8_t state[4][4]) {
+    uint8_t temp[4][4];
+    for (int cols = 0; cols < 4; cols++) {
+        temp[0][cols] = multiple(0x0e, state[0][cols])
+            ^ multiple(0x0b, state[1][cols])
+            ^ multiple(0x0d, state[2][cols])
+            ^ multiple(0x09, state[3][cols]);
+        temp[1][cols] = multiple(0x09, state[0][cols])
+            ^ multiple(0x0e, state[1][cols])
+            ^ multiple(0x0b, state[2][cols])
+            ^ multiple(0x0d, state[3][cols]);
+        temp[2][cols] = multiple(0x0d, state[0][cols])
+            ^ multiple(0x09, state[1][cols])
+            ^ multiple(0x0e, state[2][cols])
+            ^ multiple(0x0b, state[3][cols]);
+        temp[3][cols] = multiple(0x0b, state[0][cols])
+            ^ multiple(0x0d, state[1][cols])
+            ^ multiple(0x09, state[2][cols])
+            ^ multiple(0x0e, state[3][cols]);
     }
     for (int cols = 0; cols < 4; cols++) {
         for (int rows = 0; rows < 4; rows++) {

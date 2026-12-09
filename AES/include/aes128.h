@@ -19,15 +19,15 @@ uint8_t inv_sbox(uint8_t a);
 
 void subBytes(uint8_t input[4][4]);
 
-void invSubBytes(uint8_t state[4][4]);
+void inv_subBytes(uint8_t state[4][4]);
 
 void ShiftRows(uint8_t state[4][4]);
 
-void invShiftRows(uint8_t state[4][4]);
+void inv_ShiftRows(uint8_t state[4][4]);
 
 void MixColumns(uint8_t state[4][4]);
 
-void invMixColumns(uint8_t state[4][4]);
+void inv_MixColumns(uint8_t state[4][4]);
 
 void key_expansion(uint8_t key[16], uint8_t subkeys[11][4][4]);
 
