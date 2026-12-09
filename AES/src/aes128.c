@@ -81,14 +81,14 @@ uint8_t inv_sbox(uint8_t a) {
     for (int i = 0; i < 8; i++) {
         y_bits[i] = temp & 1;
         temp >>= 1;
+        y_bits[i] ^= c[i]; // phép XOR với vector c để lấy y + c
     }
 
     // dung cong thuc x^-1 = A^-1.(y + c)
     for (int i = 0; i < 8; i++) {
         b_bits[i] = y_bits[(i + 2) % 8] 
             ^ y_bits[(i + 5) % 8] 
-            ^ y_bits[(i + 7) % 8] 
-            ^ c[i];
+            ^ y_bits[(i + 7) % 8]; 
     }
 
     // ghep cac bit b_array lai thanh 1 byte uint8_t
