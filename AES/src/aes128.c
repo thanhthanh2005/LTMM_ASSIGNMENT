@@ -71,12 +71,49 @@ uint8_t sbox(uint8_t a) {
     return (uint8_t)(result);
 }
 
+uint8_t inv_sbox(uint8_t a) {
+    int c[8] = {1, 1, 0, 0, 0, 1, 1, 0}; // vector c
+    int y_bits[8];
+    int b_bits[8] = {0};
+
+    // chuyen a sang dang bit array
+    int temp = a;
+    for (int i = 0; i < 8; i++) {
+        y_bits[i] = temp & 1;
+        temp >>= 1;
+    }
+
+    // dung cong thuc x^-1 = A^-1.(y + c)
+    for (int i = 0; i < 8; i++) {
+        b_bits[i] = y_bits[(i + 2) % 8] 
+            ^ y_bits[(i + 5) % 8] 
+            ^ y_bits[(i + 7) % 8] 
+            ^ c[i];
+    }
+
+    // ghep cac bit b_array lai thanh 1 byte uint8_t
+    uint8_t result = 0;
+    for (int i = 0; i < 8; i++) {
+        result = result | (b_bits[i] << i);
+    }
+    
+    return inverse(result);
+}
+
 void subBytes(uint8_t input[4][4]) {
     for (int cols = 0; cols < 4; cols++)
     {
         for (int rows = 0; rows < 4; rows++)
         {
             input[rows][cols] = sbox(input[rows][cols]);
+        }
+    }
+}
+
+void inv_subBytes(uint8_t state[4][4]) {
+    for (int cols = 0; cols < 4; cols++) {
+        for (int rows = 0; rows < 4; rows++) {
+            state[rows][cols] = inv_sbox(state[rows][cols]);
         }
     }
 }
