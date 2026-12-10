@@ -1,6 +1,6 @@
 #include "my_string.h"
 
-int my_strlen(char *str) {
+int my_strlen(const char *str) {
   int length = 0;
   while (str[length] != '\0') {
     length++;
@@ -8,7 +8,7 @@ int my_strlen(char *str) {
   return length;
 }
 
-void my_cpy(void *dst, void *src, size_t n) {
+void my_cpy(void *dst, const void *src, size_t n) {
   unsigned char *d = (unsigned char *)dst;
   unsigned char *s = (unsigned char *)src;
   for (size_t i = 0; i < n; i++) {
@@ -16,7 +16,7 @@ void my_cpy(void *dst, void *src, size_t n) {
   }
 }
 
-int my_cmp(void *dst, void *src, size_t n) {
+int my_cmp(const void *dst, const void *src, size_t n) {
   unsigned char *d = (unsigned char *)dst;
   unsigned char *s = (unsigned char *)src;
   for (size_t i = 0; i < n; i++) {
