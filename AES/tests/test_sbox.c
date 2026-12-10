@@ -1,4 +1,5 @@
 #include "aes128.h"
+#include <stdio.h>
 int main() {
     // test các ví dụ trên lớp
     printf("%d\n", sbox(0x11)); // 82

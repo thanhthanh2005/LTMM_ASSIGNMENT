@@ -253,3 +253,24 @@ void encrypt(uint8_t plaintext[16], uint8_t key[16], uint8_t ciphertext[16]) {
     }
     matrix_to_output(ciphertext, state);
 }
+
+void decrypt(uint8_t ciphertext[16], uint8_t key[16], uint8_t plaintext[16]) {
+    uint8_t state[4][4];
+    uint8_t roundkeys[11][4][4];
+
+    input_to_matrix(state, ciphertext);
+    key_expansion(key, roundkeys);
+    addRoundkey(state, roundkeys[10]);
+
+    for (int round = 9; round >= 0; round--) {
+        inv_ShiftRows(state);
+        inv_subBytes(state);
+        addRoundkey(state, roundkeys[round]);
+
+        // Vòng cuối không có inv_MixColumns
+        if (round != 0) {
+            inv_MixColumns(state);
+        }
+    }
+    matrix_to_output(plaintext, state);
+}
