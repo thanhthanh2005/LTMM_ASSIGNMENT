@@ -34,9 +34,4 @@ void key_expansion(uint8_t key[16], uint8_t subkeys[11][4][4]);
 void encrypt(uint8_t plaintext[16], uint8_t key[16], uint8_t ciphertext[16]);
 
 void decrypt(uint8_t ciphertext[16], uint8_t key[16], uint8_t plaintext[16]);
-
-void encrypt_print(uint8_t plaintext[16], uint8_t key[16], uint8_t ciphertext[16]);
-
-void decrypt_print(uint8_t ciphertext[16], uint8_t key[16], uint8_t plaintext[16]);
-
 #endif
